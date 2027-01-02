@@ -9,7 +9,7 @@ spec:
   chart:
     spec:
       chart: k8s-gateway
-      version: 2.1.0
+      version: 3.7.2
       sourceRef:
         kind: HelmRepository
         name: k8s-gateway
@@ -27,6 +27,7 @@ spec:
   values:
     nameOverride: k8s-gateway
     domain: "${SECRET_DOMAIN}"
+    watchedResources: ["HTTPRoute", "TLSRoute", "GRPCRoute", "Ingress", "Service"]
     ttl: 1
     service:
       type: LoadBalancer
